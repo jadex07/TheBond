@@ -7,6 +7,8 @@ public class RobotController : MonoBehaviour
 {
     public float speed = 4f;
     public float jumpSpeed = 8f;
+    public float rollSpeed = 7f, rollAccel = 20f, rollBrake = 3f;   // top hali
+    [HideInInspector] public bool rolling;                           // BallForm açar/kapar
 
     Rigidbody2D rb;
     readonly RaycastHit2D[] hits = new RaycastHit2D[4];
@@ -23,7 +25,12 @@ public class RobotController : MonoBehaviour
 
         float x = (k.dKey.isPressed || k.rightArrowKey.isPressed ? 1 : 0)
                 - (k.aKey.isPressed || k.leftArrowKey.isPressed ? 1 : 0);
-        rb.linearVelocityX = x * speed;
+        // Top: hız yavaşça birikir, bırakınca biraz daha yuvarlanır; yokuşu yerçekimi halleder.
+        if (rolling)
+            rb.linearVelocityX = Mathf.MoveTowards(rb.linearVelocityX, x * rollSpeed,
+                                                   (x != 0 ? rollAccel : rollBrake) * Time.deltaTime);
+        else
+            rb.linearVelocityX = x * speed;
 
         if (x != 0)
         {
@@ -33,7 +40,7 @@ public class RobotController : MonoBehaviour
         }
 
         // Ayağının altında bir şey varsa (zemin ya da diğer robotun kafası) zıplayabilir.
-        if (k.spaceKey.wasPressedThisFrame && rb.Cast(Vector2.down, hits, 0.05f) > 0)
+        if (!rolling && k.spaceKey.wasPressedThisFrame && rb.Cast(Vector2.down, hits, 0.05f) > 0)
             rb.linearVelocityY = jumpSpeed;
     }
 }
