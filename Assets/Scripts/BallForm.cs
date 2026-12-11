@@ -123,10 +123,11 @@ public class BallForm : MonoBehaviour
     // Dik halin kapsülü şu an bir şeye çarpar mı?
     bool Free()
     {
+        if (Vent.Inside == this) return false;   // ventte kalkılmaz
         var s = transform.lossyScale;
         Vector2 size = Vector2.Scale(body.size, new Vector2(Mathf.Abs(s.x), s.y));
         Vector2 center = transform.TransformPoint(body.offset) + Vector3.up * 0.05f;
-        foreach (var h in Physics2D.OverlapBoxAll(center, new Vector2(size.x * 0.9f, size.y - 0.1f), 0))
+        foreach (var h in Physics2D.OverlapBoxAll(center, new Vector2(size.x * 0.9f, size.y - 0.1f), 0, Physics2D.GetLayerCollisionMask(gameObject.layer)))
             if (!h.isTrigger && h.attachedRigidbody != rb) return false;
         return true;
     }
