@@ -16,6 +16,11 @@ public class RobotSwitcher : MonoBehaviour
     {
         if (Keyboard.current != null && Keyboard.current.tabKey.wasPressedThisFrame)
             Select((active + 1) % robots.Length);
+#if UNITY_EDITOR
+        // Test kısayolu: F1 aktif robotu diğerinin yanına ışınlar (build'e girmez).
+        if (Keyboard.current != null && Keyboard.current.f1Key.wasPressedThisFrame)
+            robots[active].GetComponent<Rigidbody2D>().position = robots[(active + 1) % robots.Length].transform.position;
+#endif
     }
 
     void FixedUpdate()

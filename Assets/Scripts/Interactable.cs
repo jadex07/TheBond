@@ -38,12 +38,15 @@ public class Interactable : MonoBehaviour
         prompt.gameObject.SetActive(can);
         prompt.transform.position = new Vector3(b.center.x, b.max.y + 0.1f, 0);
         if (!can || !Keyboard.current.eKey.wasPressedThisFrame) return;
-        if (once)
-        {
-            used = true;
-            prompt.gameObject.SetActive(false);
-            GetComponent<SpriteRenderer>().color = usedColor;
-        }
+        if (once) Finish();
         onUse.Invoke();
+    }
+
+    // Bir daha kullanılamaz yapar (mini oyun çözülünce de çağrılır).
+    public void Finish()
+    {
+        used = true;
+        prompt.gameObject.SetActive(false);
+        GetComponent<SpriteRenderer>().color = usedColor;
     }
 }

@@ -3013,6 +3013,7 @@ GameObject:
   - component: {fileID: 802049401}
   - component: {fileID: 802049403}
   - component: {fileID: 802049402}
+  - component: {fileID: 802049404}
   m_Layer: 0
   m_Name: Terminal
   m_TagString: Untagged
@@ -3049,15 +3050,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   user: {fileID: 939991321}
   reach: 0.4
-  once: 1
+  once: 0
   usedColor: {r: 0.3, g: 0.9, b: 0.4, a: 1}
   onUse:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 303669686}
-        m_TargetAssemblyTypeName: Door, Assembly-CSharp
-        m_MethodName: Open
-        m_Mode: 1
+      - m_Target: {fileID: 802049404}
+        m_TargetAssemblyTypeName: Minigame, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: 
@@ -3126,6 +3127,39 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &802049404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 802049400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c55b09d72bde594fbeb224b6378ae1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HackGame
+  onSolved:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 303669686}
+        m_TargetAssemblyTypeName: Door, Assembly-CSharp
+        m_MethodName: Open
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  word: OPEN
+  size: 4
+  time: 20
+  penalty: 3
+  noise: 3
+  noiseBlink: 1.5
 --- !u!1 &819268471
 GameObject:
   m_ObjectHideFlags: 0
@@ -3734,6 +3768,7 @@ GameObject:
   - component: {fileID: 991918819}
   - component: {fileID: 991918821}
   - component: {fileID: 991918820}
+  - component: {fileID: 991918822}
   m_Layer: 0
   m_Name: Switch
   m_TagString: Untagged
@@ -3770,15 +3805,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   user: {fileID: 573627745}
   reach: 0.4
-  once: 1
+  once: 0
   usedColor: {r: 0.3, g: 0.9, b: 0.4, a: 1}
   onUse:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 184154043}
-        m_TargetAssemblyTypeName: Door, Assembly-CSharp
-        m_MethodName: Open
-        m_Mode: 1
+      - m_Target: {fileID: 991918822}
+        m_TargetAssemblyTypeName: Minigame, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: 
@@ -3847,6 +3882,34 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &991918822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 991918818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b86dd7d38883d24c9612c951f779405, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CableGame
+  onSolved:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 184154043}
+        m_TargetAssemblyTypeName: Door, Assembly-CSharp
+        m_MethodName: Open
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  size: 4
 --- !u!1 &1196856645
 GameObject:
   m_ObjectHideFlags: 0
