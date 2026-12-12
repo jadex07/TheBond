@@ -69,7 +69,7 @@ public class BallForm : MonoBehaviour
     void Update()
     {
         var k = Keyboard.current;
-        if (ctrl.enabled && k != null)
+        if (ctrl.enabled && !ctrl.busy && k != null)   // omuzda otururken top olmaz
         {
             bool down = k.sKey.wasPressedThisFrame || k.downArrowKey.wasPressedThisFrame;
             bool up = k.wKey.wasPressedThisFrame || k.upArrowKey.wasPressedThisFrame;
