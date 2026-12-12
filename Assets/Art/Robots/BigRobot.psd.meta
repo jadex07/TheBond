@@ -102,6 +102,72 @@ ScriptedImporter:
     spritePosition: {x: 0, y: 0}
   multiSpriteImportData: []
   layeredSpriteImportData:
+  - name: Katman 23
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1980
+      y: 1209
+      width: 62
+      height: 95
+    spriteID: 61000000000000000000000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1673, y: 694}
+    spritePosition: {x: 307, y: 515}
+  - name: Katman 21
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1388
+      y: 1193
+      width: 87
+      height: 108
+    spriteID: 51000000000000000000000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 909, y: 322}
+    spritePosition: {x: 479, y: 871}
+  - name: "Se\xE7ilenden"
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1730
+      y: 1133
+      width: 85
+      height: 134
+    spriteID: 41000000000000000000000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1467, y: 505}
+    spritePosition: {x: 263, y: 628}
   - name: Claw Hand
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -110,11 +176,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 1377
+      x: 1320
       y: 4
       width: 292
       height: 594
-    spriteID: 11000000000000000000000000000000
+    spriteID: 31000000000000000000000000000000
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -122,8 +188,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 1340, y: -341}
-    spritePosition: {x: 37, y: 345}
+    uvTransform: {x: 1208, y: -331}
+    spritePosition: {x: 112, y: 335}
   - name: Arm Front
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -133,10 +199,10 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 4
-      y: 728
-      width: 365
-      height: 995
-    spriteID: 01000000000000000000000000000000
+      y: 778
+      width: 287
+      height: 1030
+    spriteID: 21000000000000000000000000000000
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -144,8 +210,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: -188, y: 583}
-    spritePosition: {x: 192, y: 145}
+    uvTransform: {x: -273, y: 673}
+    spritePosition: {x: 277, y: 105}
   - name: Claw Fingers
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -154,11 +220,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 1199
-      y: 728
+      x: 840
+      y: 778
       width: 301
-      height: 444
-    spriteID: f0000000000000000000000000000000
+      height: 408
+    spriteID: 11000000000000000000000000000000
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -166,8 +232,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 1142, y: 587}
-    spritePosition: {x: 57, y: 141}
+    uvTransform: {x: 713, y: 606}
+    spritePosition: {x: 127, y: 172}
   - name: Antenna Front
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -176,11 +242,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 1508
-      y: 728
+      x: 1388
+      y: 778
       width: 163
       height: 407
-    spriteID: e0000000000000000000000000000000
+    spriteID: 01000000000000000000000000000000
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -188,7 +254,29 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 1085, y: -596}
+    uvTransform: {x: 965, y: -546}
+    spritePosition: {x: 423, y: 1324}
+  - name: Antenna Front Blue
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1559
+      y: 778
+      width: 163
+      height: 407
+    spriteID: f0000000000000000000000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1136, y: -546}
     spritePosition: {x: 423, y: 1324}
   - name: Foot Front + Knee
     originalName: 
@@ -198,11 +286,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 1677
+      x: 1620
       y: 4
-      width: 349
-      height: 476
-    spriteID: d0000000000000000000000000000000
+      width: 354
+      height: 469
+    spriteID: e0000000000000000000000000000000
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -210,8 +298,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 1349, y: 3}
-    spritePosition: {x: 328, y: 1}
+    uvTransform: {x: 1278, y: -11}
+    spritePosition: {x: 342, y: 15}
   - name: Leg Front
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -220,11 +308,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 377
-      y: 728
-      width: 244
-      height: 624
-    spriteID: c0000000000000000000000000000000
+      x: 299
+      y: 778
+      width: 241
+      height: 538
+    spriteID: d0000000000000000000000000000000
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -232,8 +320,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: -56, y: 727}
-    spritePosition: {x: 433, y: 1}
+    uvTransform: {x: -124, y: 691}
+    spritePosition: {x: 423, y: 87}
   - name: Head
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -242,11 +330,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 4
-      y: 1731
+      x: 1620
+      y: 481
       width: 251
       height: 265
-    spriteID: b0000000000000000000000000000000
+    spriteID: c0000000000000000000000000000000
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -254,7 +342,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: -509, y: 576}
+    uvTransform: {x: 1107, y: -674}
     spritePosition: {x: 513, y: 1155}
   - name: Body
     originalName: 
@@ -264,11 +352,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 1011
+      x: 591
       y: 4
       width: 358
       height: 563
-    spriteID: a0000000000000000000000000000000
+    spriteID: b0000000000000000000000000000000
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -276,7 +364,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 574, y: -538}
+    uvTransform: {x: 154, y: -538}
     spritePosition: {x: 437, y: 542}
   - name: Neck
     originalName: 
@@ -286,11 +374,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 1508
-      y: 1143
+      x: 1877
+      y: 1209
       width: 95
       height: 95
-    spriteID: 90000000000000000000000000000000
+    spriteID: a0000000000000000000000000000000
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -298,7 +386,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 924, y: 64}
+    uvTransform: {x: 1293, y: 130}
     spritePosition: {x: 584, y: 1079}
   - name: Antenna Back
     originalName: 
@@ -308,8 +396,30 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 1850
-      y: 728
+      x: 1877
+      y: 778
+      width: 113
+      height: 423
+    spriteID: 90000000000000000000000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1296, y: -543}
+    spritePosition: {x: 581, y: 1321}
+  - name: Antenna Back Blue
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 299
+      y: 1324
       width: 113
       height: 423
     spriteID: 80000000000000000000000000000000
@@ -320,7 +430,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 1269, y: -593}
+    uvTransform: {x: -282, y: 3}
     spritePosition: {x: 581, y: 1321}
   - name: Hack Panel
     originalName: 
@@ -330,10 +440,10 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 877
-      y: 728
-      width: 314
-      height: 456
+      x: 548
+      y: 778
+      width: 284
+      height: 451
     spriteID: 70000000000000000000000000000000
     spriteBone: []
     spriteOutline: []
@@ -342,8 +452,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: -59, y: 325}
-    spritePosition: {x: 936, y: 403}
+    uvTransform: {x: -257, y: 414}
+    spritePosition: {x: 805, y: 364}
   - name: Arm Back
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -354,8 +464,8 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 627
-      height: 716
+      width: 579
+      height: 766
     spriteID: 60000000000000000000000000000000
     spriteBone: []
     spriteOutline: []
@@ -364,8 +474,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: -583, y: -399}
-    spritePosition: {x: 587, y: 403}
+    uvTransform: {x: -584, y: -349}
+    spritePosition: {x: 588, y: 353}
   - name: Hack Cable
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -374,10 +484,10 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 1679
-      y: 728
-      width: 163
-      height: 333
+      x: 1730
+      y: 778
+      width: 139
+      height: 347
     spriteID: 50000000000000000000000000000000
     spriteBone: []
     spriteOutline: []
@@ -386,8 +496,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 623, y: 566}
-    spritePosition: {x: 1056, y: 162}
+    uvTransform: {x: 899, y: 667}
+    spritePosition: {x: 831, y: 111}
   - name: Foot Back + Knee
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -396,10 +506,10 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 639
+      x: 957
       y: 4
-      width: 364
-      height: 556
+      width: 355
+      height: 548
     spriteID: 40000000000000000000000000000000
     spriteBone: []
     spriteOutline: []
@@ -408,8 +518,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 171, y: 4}
-    spritePosition: {x: 468, y: 0}
+    uvTransform: {x: 466, y: -7}
+    spritePosition: {x: 491, y: 11}
   - name: Leg Back
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -418,10 +528,10 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 629
-      y: 728
-      width: 240
-      height: 617
+      x: 1149
+      y: 778
+      width: 231
+      height: 410
     spriteID: 30000000000000000000000000000000
     spriteBone: []
     spriteOutline: []
@@ -430,8 +540,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 51, y: 728}
-    spritePosition: {x: 578, y: 0}
+    uvTransform: {x: 571, y: 571}
+    spritePosition: {x: 578, y: 207}
   spriteImportData: []
   rigSpriteImportData: []
   sharedRigSpriteImportData: []
@@ -456,7 +566,7 @@ ScriptedImporter:
   documentPivot: {x: 0, y: 0}
   documentAlignment: 7
   importHiddenLayers: 0
-  layerMappingOption: 2
+  layerMappingOption: 0
   generatePhysicsShape: 0
   paperDollMode: 0
   keepDupilcateSpriteName: 1
@@ -479,13 +589,43 @@ ScriptedImporter:
   resliceFromLayer: 0
   pSDLayerImportSetting: []
   psdLayers:
+  - name: Katman 23
+    spriteName: Katman 23
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 61000000000000000000000000000000
+    layerID: 21
+    mosaicPosition: {x: 1980, y: 1209}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Katman 21
+    spriteName: Katman 21
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 51000000000000000000000000000000
+    layerID: 20
+    mosaicPosition: {x: 1388, y: 1193}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: "Se\xE7ilenden"
+    spriteName: "Se\xE7ilenden"
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 41000000000000000000000000000000
+    layerID: 19
+    mosaicPosition: {x: 1730, y: 1133}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
   - name: Claw Hand
     spriteName: Claw Hand
     isGroup: 0
     parentIndex: -1
-    spriteID: 11000000000000000000000000000000
-    layerID: 16
-    mosaicPosition: {x: 1377, y: 4}
+    spriteID: 31000000000000000000000000000000
+    layerID: 18
+    mosaicPosition: {x: 1320, y: 4}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -493,9 +633,9 @@ ScriptedImporter:
     spriteName: Arm Front
     isGroup: 0
     parentIndex: -1
-    spriteID: 01000000000000000000000000000000
-    layerID: 15
-    mosaicPosition: {x: 4, y: 728}
+    spriteID: 21000000000000000000000000000000
+    layerID: 17
+    mosaicPosition: {x: 4, y: 778}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -503,9 +643,9 @@ ScriptedImporter:
     spriteName: Claw Fingers
     isGroup: 0
     parentIndex: -1
-    spriteID: f0000000000000000000000000000000
-    layerID: 14
-    mosaicPosition: {x: 1199, y: 728}
+    spriteID: 11000000000000000000000000000000
+    layerID: 16
+    mosaicPosition: {x: 840, y: 778}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -513,9 +653,19 @@ ScriptedImporter:
     spriteName: Antenna Front
     isGroup: 0
     parentIndex: -1
-    spriteID: e0000000000000000000000000000000
-    layerID: 13
-    mosaicPosition: {x: 1508, y: 728}
+    spriteID: 01000000000000000000000000000000
+    layerID: 15
+    mosaicPosition: {x: 1388, y: 778}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Antenna Front Blue
+    spriteName: Antenna Front Blue
+    isGroup: 0
+    parentIndex: -1
+    spriteID: f0000000000000000000000000000000
+    layerID: 14
+    mosaicPosition: {x: 1559, y: 778}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -523,9 +673,9 @@ ScriptedImporter:
     spriteName: Foot Front + Knee
     isGroup: 0
     parentIndex: -1
-    spriteID: d0000000000000000000000000000000
-    layerID: 12
-    mosaicPosition: {x: 1677, y: 4}
+    spriteID: e0000000000000000000000000000000
+    layerID: 13
+    mosaicPosition: {x: 1620, y: 4}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -533,9 +683,9 @@ ScriptedImporter:
     spriteName: Leg Front
     isGroup: 0
     parentIndex: -1
-    spriteID: c0000000000000000000000000000000
-    layerID: 11
-    mosaicPosition: {x: 377, y: 728}
+    spriteID: d0000000000000000000000000000000
+    layerID: 12
+    mosaicPosition: {x: 299, y: 778}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -543,9 +693,9 @@ ScriptedImporter:
     spriteName: Head
     isGroup: 0
     parentIndex: -1
-    spriteID: b0000000000000000000000000000000
-    layerID: 10
-    mosaicPosition: {x: 4, y: 1731}
+    spriteID: c0000000000000000000000000000000
+    layerID: 11
+    mosaicPosition: {x: 1620, y: 481}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -553,9 +703,9 @@ ScriptedImporter:
     spriteName: Body
     isGroup: 0
     parentIndex: -1
-    spriteID: a0000000000000000000000000000000
-    layerID: 9
-    mosaicPosition: {x: 1011, y: 4}
+    spriteID: b0000000000000000000000000000000
+    layerID: 10
+    mosaicPosition: {x: 591, y: 4}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -563,9 +713,9 @@ ScriptedImporter:
     spriteName: Neck
     isGroup: 0
     parentIndex: -1
-    spriteID: 90000000000000000000000000000000
-    layerID: 8
-    mosaicPosition: {x: 1508, y: 1143}
+    spriteID: a0000000000000000000000000000000
+    layerID: 9
+    mosaicPosition: {x: 1877, y: 1209}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -573,9 +723,19 @@ ScriptedImporter:
     spriteName: Antenna Back
     isGroup: 0
     parentIndex: -1
+    spriteID: 90000000000000000000000000000000
+    layerID: 8
+    mosaicPosition: {x: 1877, y: 778}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Antenna Back Blue
+    spriteName: Antenna Back Blue
+    isGroup: 0
+    parentIndex: -1
     spriteID: 80000000000000000000000000000000
     layerID: 7
-    mosaicPosition: {x: 1850, y: 728}
+    mosaicPosition: {x: 299, y: 1324}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -585,7 +745,7 @@ ScriptedImporter:
     parentIndex: -1
     spriteID: 70000000000000000000000000000000
     layerID: 6
-    mosaicPosition: {x: 877, y: 728}
+    mosaicPosition: {x: 548, y: 778}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -605,7 +765,7 @@ ScriptedImporter:
     parentIndex: -1
     spriteID: 50000000000000000000000000000000
     layerID: 4
-    mosaicPosition: {x: 1679, y: 728}
+    mosaicPosition: {x: 1730, y: 778}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -615,7 +775,7 @@ ScriptedImporter:
     parentIndex: -1
     spriteID: 40000000000000000000000000000000
     layerID: 3
-    mosaicPosition: {x: 639, y: 4}
+    mosaicPosition: {x: 957, y: 4}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -625,7 +785,7 @@ ScriptedImporter:
     parentIndex: -1
     spriteID: 30000000000000000000000000000000
     layerID: 2
-    mosaicPosition: {x: 629, y: 728}
+    mosaicPosition: {x: 1149, y: 778}
     flatten: 0
     isImported: 1
     isVisible: 1

@@ -36,8 +36,8 @@ public class RobotAnimator : MonoBehaviour
         // Eklem noktaları: (0,0) parçanın sol alt köşesi, (1,1) sağ üst köşesi.
         armF = Pivot("Arm Front", 0.71f, 0.96f, "Claw Hand", "Claw Fingers");
         armB = Pivot("Arm Back", 0.30f, 0.94f, "Hack Panel", "Hack Cable");
-        antF = Pivot("Antenna Front", 0.7f, 0.03f);
-        antB = Pivot("Antenna Back", 0.5f, 0.03f);
+        antF = Pivot("Antenna Front", 0.7f, 0.03f, "Antenna Front Blue");
+        antB = Pivot("Antenna Back", 0.5f, 0.03f, "Antenna Back Blue");
         head = Pivot("Head", 0.5f, 0.05f, antF.name, antB.name);
         legF = Pivot("Leg Front", 0.5f, 1f);
         legB = Pivot("Leg Back", 0.5f, 1f);
@@ -45,6 +45,9 @@ public class RobotAnimator : MonoBehaviour
         footB = Pivot("Foot Back + Knee", 0.5f, 0f);
         legHF = transform.Find(legF.name + "/Leg Front").GetComponent<SpriteRenderer>().bounds.size.y / transform.lossyScale.y;
         legHB = transform.Find(legB.name + "/Leg Back").GetComponent<SpriteRenderer>().bounds.size.y / transform.lossyScale.y;
+        // Koldaki çıkartmalar kolla birlikte döner ve uzar.
+        foreach (var n in new[] { "Katman 21", "Katman 23", "Seçilenden" })
+            transform.Find(n)?.SetParent(armF.Find("Arm Front"), true);
 
         // Gövde ve üstü tek grupta sallanır.
         upper = new GameObject("Upper").transform;
@@ -70,7 +73,7 @@ public class RobotAnimator : MonoBehaviour
         p.SetParent(t.parent, false);
         p.position = new Vector3(Mathf.Lerp(b.min.x, b.max.x, ax), Mathf.Lerp(b.min.y, b.max.y, ay), t.position.z);
         t.SetParent(p, true);
-        foreach (var f in followers) transform.Find(f).SetParent(p, true);
+        foreach (var f in followers) transform.Find(f)?.SetParent(p, true);   // yoksa (eski çizim) atla
         return p;
     }
 
