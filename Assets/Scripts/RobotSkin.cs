@@ -5,17 +5,19 @@ using UnityEngine;
 // Parçalar ada göre eşleşir. Sola bakarken robot yine aynalanır; ters çizimin sprite'ları flipX ile
 // çizildiği gibi görünür. Ters çizimde panel öndeki kolda, pençe arkadaki kolda: eller yer değiştirir.
 [RequireComponent(typeof(RobotAnimator))]
+[DefaultExecutionOrder(100)]   // BallForm kafayı yeniden bağladıktan sonra dinlenme pozunu kaydeder
 public class RobotSkin : MonoBehaviour
 {
-    public GameObject normal, rage, left;   // PSD prefab'ları
+    public GameObject normal, rage, left;   // PSD prefab'ları (öfke yoksa boş)
     public bool raging;                     // RageMode açar/kapar
+    public bool blueAntenna = true;         // antenlerde mavi çizim
 
-    static readonly Dictionary<string, string> leftSwap = new()
-    {
-        { "Claw Hand", "Hack Panel" }, { "Hack Panel", "Claw Hand" },
-        { "Claw Fingers", "Hack Cable" }, { "Hack Cable", "Claw Fingers" },
-    };
-    static readonly HashSet<string> handNames = new(leftSwap.Keys);   // RobotAnimator her kare yerlerini yeniden yazar
+    // Sola bakışta yer değiştiren el çiftleri. Büyük: pençe↔panel, parmak↔kablo. Kız: pençe↔kaynak.
+    public string[] handSwap = { "Claw Hand", "Hack Panel", "Claw Fingers", "Hack Cable" };
+
+    readonly Dictionary<string, string> leftSwap = new();
+    HashSet<string> handNames;   // RobotAnimator her kare yerlerini yeniden yazar
+    BallForm ball;
 
     SpriteRenderer[] parts; Vector3[] rest; bool[] hand;
     SpriteRenderer[][] src;   // [takım][parça]: kullanılacak çizim (yoksa parça gizlenir)
@@ -26,10 +28,13 @@ public class RobotSkin : MonoBehaviour
     void Start()
     {
         anim = GetComponent<RobotAnimator>();
-        parts = GetComponentsInChildren<SpriteRenderer>(true);
+        ball = GetComponent<BallForm>();
+        for (int i = 0; i + 1 < handSwap.Length; i += 2) { leftSwap[handSwap[i]] = handSwap[i + 1]; leftSwap[handSwap[i + 1]] = handSwap[i]; }
+        handNames = new(leftSwap.Keys);
+        var baseMap = Map(normal);
+        parts = System.Array.FindAll(GetComponentsInChildren<SpriteRenderer>(true), r => baseMap.ContainsKey(r.name));   // top çizimi hariç
         rest = System.Array.ConvertAll(parts, r => r.transform.localPosition);
         hand = System.Array.ConvertAll(parts, r => handNames.Contains(r.name));
-        var baseMap = Map(normal);
         var sets = new[] { baseMap, Map(rage), Map(left) };
         src = new SpriteRenderer[3][]; delta = new Vector3[3][];
         for (int s = 0; s < 3; s++)
@@ -58,14 +63,17 @@ public class RobotSkin : MonoBehaviour
 
     void LateUpdate()
     {
-        int s = raging ? 1 : transform.localScale.x < 0 ? 2 : 0;
+        if (ball && ball.Folding) { state = -1; return; }   // top olurken BallForm yönetir; açılınca yeniden uygulanır
+        int s = raging && rage ? 1 : transform.localScale.x < 0 ? 2 : 0;
         if (s != state)
         {
             state = s;
             for (int i = 0; i < parts.Length; i++)
             {
                 var r = src[s][i];
-                parts[i].enabled = r;
+                // mavi çizimi olan antenin normal çizimi gizlenir; mavi yoksa (öfke) normal anten kalır
+                int blue = blueAntenna ? System.Array.FindIndex(parts, p => p.name == parts[i].name + " Blue") : -1;
+                parts[i].enabled = r && !(blue >= 0 && src[s][blue]);
                 if (!r) continue;
                 parts[i].sprite = r.sprite;
                 parts[i].sortingOrder = r.sortingOrder;

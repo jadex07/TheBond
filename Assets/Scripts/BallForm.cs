@@ -7,13 +7,16 @@ using UnityEngine.InputSystem;
 public class BallForm : MonoBehaviour
 {
     public Transform bow;            // varsa: dönmez, topun tepesinde durur
+    public Transform ball;           // varsa: ayrı top çizimi ("Ball Head" döner, "Ball Bow" dik durur); kafa son anda buna döner
     public float foldTime = 0.35f;
 
     public bool IsBall { get; private set; }
+    public bool Folding => IsBall || fold > 0;   // top ya da dönüşüm sürüyor
 
     RobotController ctrl; RobotAnimator anim; Rigidbody2D rb;
     CapsuleCollider2D body; CircleCollider2D round;
     Transform spin;                  // kafa, merkezinden döner
+    Transform ballSpin; SpriteRenderer headR;
     SpriteRenderer[] parts;
     Vector3[] restPos;
     Quaternion[] restRot;
@@ -36,7 +39,19 @@ public class BallForm : MonoBehaviour
     {
         var all = GetComponentsInChildren<SpriteRenderer>(true);
         var head = System.Array.Find(all, r => r.name == "Head");
+        headR = head;
         radius = head.bounds.extents.x;
+        if (ball)
+        {
+            // Top çizimi: kafası merkezinden döner, yarıçap çizimin yüksekliğinden (yandan taşan saçlar sayılmaz).
+            var bh = ball.Find("Ball Head").GetComponent<SpriteRenderer>();
+            ballSpin = new GameObject("Ball Spin").transform;
+            ballSpin.SetParent(ball, false);
+            ballSpin.position = bh.bounds.center;
+            bh.transform.SetParent(ballSpin, true);
+            radius = bh.bounds.extents.y;
+            ball.gameObject.SetActive(false);
+        }
 
         // Kafayı merkezinden döndürmek için araya boş bir obje.
         spin = new GameObject("Head Spin").transform;
@@ -46,7 +61,7 @@ public class BallForm : MonoBehaviour
         spinRest = spin.localPosition;
         if (bow) bowRest = bow.localPosition;
 
-        parts = System.Array.FindAll(all, r => r != head && (!bow || !r.transform.IsChildOf(bow)));
+        parts = System.Array.FindAll(all, r => r != head && (!bow || !r.transform.IsChildOf(bow)) && (!ball || !r.transform.IsChildOf(ball)));
         restPos = System.Array.ConvertAll(parts, r => r.transform.localPosition);
         restRot = System.Array.ConvertAll(parts, r => r.transform.localRotation);
         restOrder = System.Array.ConvertAll(parts, r => r.sortingOrder);
@@ -106,6 +121,14 @@ public class BallForm : MonoBehaviour
         wobble = Mathf.Max(0, wobble - dt);
         spin.localRotation = Quaternion.Euler(0, 0, Mathf.DeltaAngle(0, angle) * d + Mathf.Sin(wobble * 60) * wobble * 40);
         if (bow) bow.position = Vector3.Lerp(bow.parent.TransformPoint(bowRest), h + Vector3.up * radius, b);
+        if (ball)
+        {
+            bool show = d > 0.5f;   // yere oturmanın ortasında kafa top çizimine döner
+            ball.gameObject.SetActive(show);
+            headR.enabled = !show;
+            ball.position += h - ballSpin.position;
+            ballSpin.localRotation = spin.localRotation;
+        }
 
         if (fold == 0) { angle = 0; if (anim) anim.enabled = true; }   // tamamen açıldı
     }

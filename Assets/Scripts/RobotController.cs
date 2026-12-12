@@ -8,6 +8,7 @@ public class RobotController : MonoBehaviour
     public float speed = 4f;
     public float jumpSpeed = 8f;
     public float rollSpeed = 7f, rollAccel = 20f, rollBrake = 3f;   // top hali
+    public float glide = 0f;   // >0: tekerlekli, hız bu ivmeyle birikir ve bırakınca yarısıyla durur (kayar); 0: anında
     [HideInInspector] public bool rolling;                           // BallForm açar/kapar
     [HideInInspector] public bool busy;                              // kapı tutarken yürüyemez (LiftDoor)
 
@@ -31,6 +32,9 @@ public class RobotController : MonoBehaviour
         if (rolling)
             rb.linearVelocityX = Mathf.MoveTowards(rb.linearVelocityX, x * rollSpeed,
                                                    (x != 0 ? rollAccel : rollBrake) * Time.deltaTime);
+        else if (glide > 0)
+            rb.linearVelocityX = Mathf.MoveTowards(rb.linearVelocityX, x * speed,
+                                                   (x != 0 ? glide : glide * 0.5f) * Time.deltaTime);
         else
             rb.linearVelocityX = x * speed;
 

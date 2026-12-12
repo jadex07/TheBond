@@ -11,7 +11,7 @@ public partial class Vent : MonoBehaviour
     public float reach = 0.5f;
 
     public static BallForm Inside;   // ventteki robot, yoksa null
-    static BallForm ball; static RobotController ctrl; static Light2D world, glow;
+    static BallForm ball; static RobotController ctrl; static Light2D world, glow; static BondGlow bond;
     static float bright; static int frame; static Color sky;
 
     void Start()
@@ -23,9 +23,10 @@ public partial class Vent : MonoBehaviour
             if (l.lightType == Light2D.LightType.Global) world = l;
         bright = world.intensity;
         sky = Camera.main.backgroundColor;   // ışıktan etkilenmez, elle karartılır
-        glow = new GameObject("Vent Glow").AddComponent<Light2D>();   // ileride fiyonkun ışığı
+        bond = FindAnyObjectByType<BondGlow>();
+        glow = new GameObject("Vent Glow").AddComponent<Light2D>();   // kurdelenin ışığı: büyük robota yakınken güçlenir
         glow.lightType = Light2D.LightType.Point;
-        glow.pointLightOuterRadius = 1.5f;
+        glow.color = new Color(0.2f, 0.75f, 1f);
         glow.intensity = 0;
     }
 
@@ -44,7 +45,9 @@ public partial class Vent : MonoBehaviour
         float s = Time.deltaTime / 0.5f;
         world.intensity = Mathf.MoveTowards(world.intensity, dark ? 0.05f : bright, s * bright);
         Camera.main.backgroundColor = Color.Lerp(new Color(0, 0, 0, sky.a), sky, world.intensity / bright);
-        glow.intensity = Mathf.MoveTowards(glow.intensity, dark ? 1 : 0, s);
+        float b = bond ? bond.Amount : 1;   // uzakta da sönmez, en az 0.6: oyuncu yolunu görsün
+        glow.intensity = Mathf.MoveTowards(glow.intensity, dark ? Mathf.Lerp(0.6f, 2f, b) : 0, s);
+        glow.pointLightOuterRadius = Mathf.Lerp(1f, 2f, b);
         glow.transform.position = ball.GetComponent<Rigidbody2D>().worldCenterOfMass;
     }
 }

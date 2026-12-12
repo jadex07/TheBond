@@ -9,14 +9,15 @@ public class ShoulderRide : MonoBehaviour
 {
     public Rigidbody2D carrier;   // büyük robot
     public Transform seat;        // büyük robotta omuz noktası (onun çocuğu, onunla döner)
+    public Vector2 sitOffset = new(0, -0.65f);   // otururken ayak noktasının koltuğa göre yeri (x: büyüğün baktığı yöne)
 
     public bool Riding { get; private set; }
 
-    RobotController ctrl; Rigidbody2D rb; SortingGroup group; float cooldown, climb = 1; Vector3 from;
+    RobotController ctrl; Rigidbody2D rb; RobotAnimator anim; SortingGroup group; float cooldown, climb = 1; Vector3 from;
 
     void Awake()
     {
-        ctrl = GetComponent<RobotController>(); rb = GetComponent<Rigidbody2D>();
+        ctrl = GetComponent<RobotController>(); rb = GetComponent<Rigidbody2D>(); anim = GetComponent<RobotAnimator>();
         group = gameObject.AddComponent<SortingGroup>();   // tüm parçaları tek katman olarak öne/arkaya alır
         group.sortingOrder = 100;
     }
@@ -54,16 +55,18 @@ public class ShoulderRide : MonoBehaviour
     {
         if (!Riding) return;
         // Tırmanırken yerden omza kısa bir yay çizer.
-        transform.position = climb < 1 ? Vector3.Lerp(from, seat.position, climb) + Vector3.up * Mathf.Sin(climb * Mathf.PI) * 0.6f
-                                       : seat.position;
+        float face = Mathf.Sign(carrier.transform.localScale.x);
+        var sit = seat.position + new Vector3(sitOffset.x * face, sitOffset.y);
+        transform.position = climb < 1 ? Vector3.Lerp(from, sit, climb) + Vector3.up * Mathf.Sin(climb * Mathf.PI) * 0.6f : sit;
         var s = transform.localScale;
-        s.x = Mathf.Abs(s.x) * Mathf.Sign(carrier.transform.localScale.x);
+        s.x = Mathf.Abs(s.x) * face;
         transform.localScale = s;
     }
 
     void Set(bool on)
     {
         Riding = ctrl.busy = on;
+        if (anim) anim.sitting = on;        // bacaklar öne: oturma pozu
         rb.simulated = !on;                 // oturuyorken çarpışmaz, düşmez
         group.sortingOrder = on ? 0 : 100;  // otururken büyük robotun arkasında: bacakları kafasının ardında kalır
         if (on) rb.linearVelocity = Vector2.zero;

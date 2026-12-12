@@ -12,6 +12,10 @@ public class RobotAnimator : MonoBehaviour
     public float stride = 0.12f;      // ayağın ileri-geri gidişi (birim, ölçeksiz)
     public float bob = 0.04f;         // gövde sallanması
     public float smooth = 12f;
+    public bool wheels;               // ayaklar tekerlek: adım yok, bacaklar dik, öne eğilip kayar
+    public float wheelLean = 8f;      // kayarken öne eğilme (derece)
+    public float sitLegAngle = 70f;   // omuzda otururken bacakların öne açısı (derece)
+    [HideInInspector] public bool sitting;   // ShoulderRide açar/kapar
     [Header("Zorlanma (kapı tutma)")]
     public float strainLean = 7f;     // kalçadan öne eğilme (derece)
     public float strainCrouch = 0f;   // gövdenin aşağı inmesi (birim); büyük değer kalçayı bacaktan ayırır
@@ -23,7 +27,7 @@ public class RobotAnimator : MonoBehaviour
     Rigidbody2D rb;
     readonly RaycastHit2D[] hits = new RaycastHit2D[4];
     Transform upper, head, armF, armB, antF, antB, footF, footB, legF, legB;
-    float legHF, legHB, phase, lift, airArm, strain;
+    float legHF, legHB, phase, lift, airArm, strain, sit;
     Vector3 hip;   // eğilme ekseni: bacakların üst ucu
     // Kol uzarken el parçaları (pençe+parmak, panel+kablo) birbirinden ayrılmadan tek parça kayar: ölçek, konum, elin bağlandığı nokta.
     readonly System.Collections.Generic.Dictionary<Transform, (Vector3 s, Vector3 p, Vector3 a)> hands = new();
@@ -35,10 +39,11 @@ public class RobotAnimator : MonoBehaviour
 
         // Eklem noktaları: (0,0) parçanın sol alt köşesi, (1,1) sağ üst köşesi.
         armF = Pivot("Arm Front", 0.71f, 0.96f, "Claw Hand", "Claw Fingers");
-        armB = Pivot("Arm Back", 0.30f, 0.94f, "Hack Panel", "Hack Cable");
+        armB = Pivot("Arm Back", 0.30f, 0.94f, "Hack Panel", "Hack Cable", "Torch");
         antF = Pivot("Antenna Front", 0.7f, 0.03f, "Antenna Front Blue");
         antB = Pivot("Antenna Back", 0.5f, 0.03f, "Antenna Back Blue");
-        head = Pivot("Head", 0.5f, 0.05f, antF.name, antB.name);
+        // Kafayla dönenler: antenler (büyük), saç ve fiyonk (kız). Olmayan atlanır.
+        head = Pivot("Head", 0.5f, 0.05f, antF?.name, antB?.name, "Hair", "Hair Bangs", "Bow", "Bow Blue");
         legF = Pivot("Leg Front", 0.5f, 1f);
         legB = Pivot("Leg Back", 0.5f, 1f);
         footF = Pivot("Foot Front + Knee", 0.5f, 0f);
@@ -68,12 +73,13 @@ public class RobotAnimator : MonoBehaviour
     Transform Pivot(string part, float ax, float ay, params string[] followers)
     {
         var t = transform.Find(part);
+        if (!t) return null;   // bu robotta yok (kızda anten ve ayak yok)
         var b = t.GetComponent<SpriteRenderer>().bounds;
         var p = new GameObject(part + " Pivot").transform;
         p.SetParent(t.parent, false);
         p.position = new Vector3(Mathf.Lerp(b.min.x, b.max.x, ax), Mathf.Lerp(b.min.y, b.max.y, ay), t.position.z);
         t.SetParent(p, true);
-        foreach (var f in followers) transform.Find(f)?.SetParent(p, true);   // yoksa (eski çizim) atla
+        foreach (var f in followers) if (f != null) transform.Find(f)?.SetParent(p, true);   // yoksa (eski çizim) atla
         return p;
     }
 
@@ -82,14 +88,15 @@ public class RobotAnimator : MonoBehaviour
         float dt = Time.deltaTime, k = 1 - Mathf.Exp(-smooth * dt);
         bool moving = Mathf.Abs(rb.linearVelocityX) > 0.1f;
         // Ayağın altında bir şey yoksa havada (hıza bakmak zıplamanın tepesinde yanılıyordu).
-        bool air = rb.Cast(Vector2.down, hits, 0.05f) == 0;
+        bool air = !sitting && rb.Cast(Vector2.down, hits, 0.05f) == 0;   // otururken fizik kapalı, havada sayılmaz
 
         if (moving && !air) phase += dt * stepSpeed;
-        float s = Mathf.Sin(phase);
+        float s = wheels ? 0 : Mathf.Sin(phase);   // tekerlekte adım salınımı yok
 
         lift = Mathf.Lerp(lift, moving && !air ? 1 : 0, k);
         airArm = Mathf.Lerp(airArm, air ? 1 : 0, k);
         strain = Mathf.Lerp(strain, straining ? 1 : 0, k * 0.5f);
+        sit = Mathf.Lerp(sit, sitting ? 1 : 0, k);
         float shake = Mathf.Sin(Time.time * 45f) * strain * strainShake;   // zorlanma titremesi
 
 
@@ -100,20 +107,21 @@ public class RobotAnimator : MonoBehaviour
         // Gövde: beklerken nefes alır, yürürken her adımda iner kalkar.
         float calm = 1 - strain;   // zorlanırken bekleme animasyonu durur
         float idle = Mathf.Sin(Time.time * 2f) * bob * 0.5f * (1 - lift) * calm;
-        var lean = Quaternion.Euler(0, 0, -strainLean * strain + shake);   // kalçanın etrafında öne eğilir
+        float glideLean = wheels ? wheelLean * lift : 0;
+        var lean = Quaternion.Euler(0, 0, -strainLean * strain - glideLean + shake);   // kalçanın etrafında öne eğilir
         upper.localRotation = lean;
         upper.localPosition = hip - lean * hip + Vector3.up * (idle - Mathf.Abs(s) * bob * lift - strainCrouch * strain);
 
         // Kollar: yürürken karşılıklı sallanır, havada iki yana açılır, zorlanırken tutma noktasına uzanır.
-        float swing = s * armSwing * lift;
-        Arm(armF, reachF, gripF, swing + 35 * airArm, shake, frontArmMaxStretch);
-        Arm(armB, reachB, gripB, -swing - 30 * airArm, shake, 1.15f);
+        float swing = s * armSwing * lift, trail = (wheels ? -2 * glideLean : 0) + 20 * sit;   // kayarken kollar geride, otururken önde
+        Arm(armF, reachF, gripF, swing + trail + 35 * airArm, shake, frontArmMaxStretch);
+        Arm(armB, reachB, gripB, -swing + trail - 30 * airArm, shake, 1.15f);
         head.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(Time.time * 1.3f) * 2f * calm - 4f * lift);
 
         // Antenler hep hafif salınır, hareket edince daha çok.
         float amp = Mathf.Lerp(4f, 12f, Mathf.Max(lift, airArm)) * calm;
-        antF.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(Time.time * 4f) * amp);
-        antB.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(Time.time * 4f + 1f) * amp);
+        if (antF) antF.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(Time.time * 4f) * amp);
+        if (antB) antB.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(Time.time * 4f + 1f) * amp);
     }
 
     // Kolu omuzdan tutma noktasına çevirir; yetişmiyorsa / taşıyorsa boyunu biraz ayarlar.
@@ -150,6 +158,12 @@ public class RobotAnimator : MonoBehaviour
     {
         float dx = Mathf.Sin(p) * stride * walk;
         float dy = Mathf.Max(0, Mathf.Cos(p)) * stepLift * walk + 0.06f * air;
+        if (!foot)   // ayaksız bacak: kalçadan sallanır (tekerlekte dik), otururken öne uzanır
+        {
+            float a = (wheels ? 0 : -Mathf.Sin(p) * 25f * walk) + 10f * air;
+            leg.localRotation = Quaternion.Euler(0, 0, Mathf.Lerp(a, sitLegAngle, sit));
+            return;
+        }
         foot.localPosition = Base(foot) + new Vector3(dx, dy, 0);
         leg.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(dx, legH - dy) * Mathf.Rad2Deg);
         leg.localScale = new Vector3(1, Mathf.Sqrt(dx * dx + (legH - dy) * (legH - dy)) / legH, 1);
