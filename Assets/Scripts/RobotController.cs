@@ -9,6 +9,7 @@ public class RobotController : MonoBehaviour
     public float jumpSpeed = 8f;
     public float rollSpeed = 7f, rollAccel = 20f, rollBrake = 3f;   // top hali
     [HideInInspector] public bool rolling;                           // BallForm açar/kapar
+    [HideInInspector] public bool busy;                              // kapı tutarken yürüyemez (LiftDoor)
 
     Rigidbody2D rb;
     readonly RaycastHit2D[] hits = new RaycastHit2D[4];
@@ -22,6 +23,7 @@ public class RobotController : MonoBehaviour
     {
         var k = Keyboard.current;
         if (k == null) return;
+        if (busy) { rb.linearVelocityX = 0; return; }
 
         float x = (k.dKey.isPressed || k.rightArrowKey.isPressed ? 1 : 0)
                 - (k.aKey.isPressed || k.leftArrowKey.isPressed ? 1 : 0);
@@ -40,7 +42,17 @@ public class RobotController : MonoBehaviour
         }
 
         // Ayağının altında bir şey varsa (zemin ya da diğer robotun kafası) zıplayabilir.
-        if (!rolling && k.spaceKey.wasPressedThisFrame && rb.Cast(Vector2.down, hits, 0.05f) > 0)
+        if (!rolling && k.spaceKey.wasPressedThisFrame && Grounded())
             rb.linearVelocityY = jumpSpeed;
+    }
+
+    // İçinden geçilen (çarpışması kapalı) diğer robot zemin sayılmaz.
+    bool Grounded()
+    {
+        var me = GetComponent<Collider2D>();
+        int n = rb.Cast(Vector2.down, hits, 0.05f);
+        for (int i = 0; i < n; i++)
+            if (!Physics2D.GetIgnoreCollision(me, hits[i].collider)) return true;
+        return false;
     }
 }

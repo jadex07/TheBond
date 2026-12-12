@@ -1,7 +1,8 @@
 using UnityEngine;
 
 // Kemiksiz, kodla animasyon: PSD parçalarını eklem noktalarından döndürür / oynatır.
-// Durumlar: bekleme (nefes + anten salınımı), yürüme (kol sallama + adım), havada (kollar açık).
+// Durumlar: bekleme (nefes + anten salınımı), yürüme (kol sallama + adım), havada (kollar açık),
+// zorlanma (kapı tutarken: öne eğilir, çöker, kollar öne kalkar, titrer).
 [RequireComponent(typeof(Rigidbody2D))]
 public class RobotAnimator : MonoBehaviour
 {
@@ -11,11 +12,22 @@ public class RobotAnimator : MonoBehaviour
     public float stride = 0.12f;      // ayağın ileri-geri gidişi (birim, ölçeksiz)
     public float bob = 0.04f;         // gövde sallanması
     public float smooth = 12f;
+    [Header("Zorlanma (kapı tutma)")]
+    public float strainLean = 7f;     // kalçadan öne eğilme (derece)
+    public float strainCrouch = 0f;   // gövdenin aşağı inmesi (birim); büyük değer kalçayı bacaktan ayırır
+    public float strainShake = 1f;    // titreme şiddeti (derece)
+    public float frontArmMaxStretch = 1.6f;   // pençeli kol tutma noktasına yetişmek için en çok bu kadar uzar
+    [HideInInspector] public bool straining;   // LiftDoor açar/kapar
+    [System.NonSerialized] public Vector3? gripF, gripB;   // zorlanırken ellerin tutacağı noktalar (dünya)
 
     Rigidbody2D rb;
     readonly RaycastHit2D[] hits = new RaycastHit2D[4];
     Transform upper, head, armF, armB, antF, antB, footF, footB, legF, legB;
-    float legHF, legHB, phase, lift, airArm;
+    float legHF, legHB, phase, lift, airArm, strain;
+    Vector3 hip;   // eğilme ekseni: bacakların üst ucu
+    // Kol uzarken el parçaları (pençe+parmak, panel+kablo) birbirinden ayrılmadan tek parça kayar: ölçek, konum, elin bağlandığı nokta.
+    readonly System.Collections.Generic.Dictionary<Transform, (Vector3 s, Vector3 p, Vector3 a)> hands = new();
+    Vector3 reachF, reachB;   // omuzdan parmak ucuna (dinlenirken)
 
     void Awake()
     {
@@ -39,6 +51,14 @@ public class RobotAnimator : MonoBehaviour
         upper.SetParent(transform, false);
         foreach (var n in new[] { "Body", "Neck", head.name, armF.name, armB.name })
             transform.Find(n).SetParent(upper, true);
+        reachF = Tip(armF); reachB = Tip(armB);
+        hip = (legF.localPosition + legB.localPosition) / 2;
+        foreach (var arm in new[] { armF, armB })
+        {
+            Transform anchor = null;   // ilk el parçası (Claw Hand / Hack Panel)
+            foreach (Transform c in arm)
+                if (arm.name != c.name + " Pivot") { anchor ??= c; hands[c] = (c.localScale, c.localPosition, anchor.localPosition); }
+        }
     }
 
     // Parçanın eklem noktasına boş bir ebeveyn koyar; döndürme/ölçekleme o noktadan olur.
@@ -66,25 +86,60 @@ public class RobotAnimator : MonoBehaviour
 
         lift = Mathf.Lerp(lift, moving && !air ? 1 : 0, k);
         airArm = Mathf.Lerp(airArm, air ? 1 : 0, k);
+        strain = Mathf.Lerp(strain, straining ? 1 : 0, k * 0.5f);
+        float shake = Mathf.Sin(Time.time * 45f) * strain * strainShake;   // zorlanma titremesi
 
-        // Kollar: yürürken karşılıklı sallanır, havada iki yana açılır.
-        float swing = s * armSwing * lift;
-        armF.localRotation = Quaternion.Euler(0, 0, swing + 35 * airArm);
-        armB.localRotation = Quaternion.Euler(0, 0, -swing - 30 * airArm);
 
         // Ayaklar yarım faz arayla oval çizer: öne giderken kalkar, geriye giderken yere basar.
         Step(footF, legF, legHF, phase, lift, airArm);
         Step(footB, legB, legHB, phase + Mathf.PI, lift, airArm);
 
         // Gövde: beklerken nefes alır, yürürken her adımda iner kalkar.
-        float idle = Mathf.Sin(Time.time * 2f) * bob * 0.5f * (1 - lift);
-        upper.localPosition = Vector3.up * (idle - Mathf.Abs(s) * bob * lift);
-        head.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(Time.time * 1.3f) * 2f - 4f * lift);
+        float calm = 1 - strain;   // zorlanırken bekleme animasyonu durur
+        float idle = Mathf.Sin(Time.time * 2f) * bob * 0.5f * (1 - lift) * calm;
+        var lean = Quaternion.Euler(0, 0, -strainLean * strain + shake);   // kalçanın etrafında öne eğilir
+        upper.localRotation = lean;
+        upper.localPosition = hip - lean * hip + Vector3.up * (idle - Mathf.Abs(s) * bob * lift - strainCrouch * strain);
+
+        // Kollar: yürürken karşılıklı sallanır, havada iki yana açılır, zorlanırken tutma noktasına uzanır.
+        float swing = s * armSwing * lift;
+        Arm(armF, reachF, gripF, swing + 35 * airArm, shake, frontArmMaxStretch);
+        Arm(armB, reachB, gripB, -swing - 30 * airArm, shake, 1.15f);
+        head.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(Time.time * 1.3f) * 2f * calm - 4f * lift);
 
         // Antenler hep hafif salınır, hareket edince daha çok.
-        float amp = Mathf.Lerp(4f, 12f, Mathf.Max(lift, airArm));
+        float amp = Mathf.Lerp(4f, 12f, Mathf.Max(lift, airArm)) * calm;
         antF.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(Time.time * 4f) * amp);
         antB.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(Time.time * 4f + 1f) * amp);
+    }
+
+    // Kolu omuzdan tutma noktasına çevirir; yetişmiyorsa / taşıyorsa boyunu biraz ayarlar.
+    void Arm(Transform arm, Vector3 reach, Vector3? grip, float angle, float shake, float maxLen)
+    {
+        float len = 1;
+        if (grip.HasValue)
+        {
+            Vector3 to = arm.parent.InverseTransformPoint(grip.Value) - arm.localPosition;
+            angle = Mathf.LerpAngle(angle, Vector2.SignedAngle(reach, to), strain);
+            len = Mathf.Lerp(1, Mathf.Clamp(to.magnitude / reach.magnitude, 0.85f, maxLen), strain);
+        }
+        arm.localRotation = Quaternion.Euler(0, 0, angle + shake * 3);
+        arm.localScale = new Vector3(1, len, 1);
+        foreach (Transform c in arm)   // kol uzar, el (pençe / panel) aynı boyda kalır
+            if (hands.TryGetValue(c, out var h))
+            {
+                c.localScale = new Vector3(h.s.x, h.s.y / len, h.s.z);
+                c.localPosition = new Vector3(h.p.x, (h.p.y - h.a.y) / len + h.a.y, h.p.z);
+            }
+    }
+
+    // Kolun en alt ucu (parmaklar), omuza göre, kolun ebeveyni cinsinden.
+    static Vector3 Tip(Transform arm)
+    {
+        var rs = arm.GetComponentsInChildren<SpriteRenderer>();
+        var b = rs[0].bounds;
+        foreach (var r in rs) if (!r.name.Contains("Cable")) b.Encapsulate(r.bounds);   // sarkan kablo el değil
+        return arm.parent.InverseTransformVector(new Vector3(b.center.x, b.min.y) - arm.position);
     }
 
     // Ayağı oynatır; bacak yayını üstten ayağa doğru döndürüp boyunu ayarlar.
