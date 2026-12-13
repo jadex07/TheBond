@@ -34,6 +34,6 @@ public class LevelExit : MonoBehaviour
         if (fade < 1 || SceneManager.GetActiveScene().buildIndex + 1 < SceneManager.sceneCountInBuildSettings) return;
         GUI.color = new Color(1, 1, 1, Mathf.Clamp01(fade - 1));
         var s = new GUIStyle(GUI.skin.label) { fontSize = Mathf.RoundToInt(Screen.height * 0.06f), alignment = TextAnchor.MiddleCenter, richText = true };
-        GUI.Label(new Rect(0, 0, Screen.width, Screen.height), "THE BOND\n<size=" + Mathf.RoundToInt(Screen.height * 0.03f) + ">Oynadığınız için teşekkürler</size>", s);
+        GUI.Label(new Rect(0, 0, Screen.width, Screen.height), "THE SPARK BETWEEN US\n<size=" + Mathf.RoundToInt(Screen.height * 0.03f) + ">Oynadığınız için teşekkürler</size>", s);
     }
 }

@@ -20,9 +20,9 @@ AI, oyunun sanat dilinde ve eğlence konseptinde baskın değildir: fikir, mekan
 
 | Dosya | Kaynak | Lisans | Link |
 |---|---|---|---|
-| `big_step_1…5` (heavywalk.mp3) | İnternet | CC0 | _doldurulacak_ |
-| `big_rage_step_1…10` (dragemodwalking.mp3) | İnternet | CC0 | _doldurulacak_ |
-| `lift_door_start`, `lift_door_loop` | _doldurulacak_ | _doldurulacak_ | _doldurulacak_ |
+| `big_step_1…5` (heavywalk.mp3) | Pixabay — "Heavy walking footsteps" | Pixabay Content License | https://pixabay.com/sound-effects/film-special-effects-heavy-walking-footsteps-352771/ |
+| `big_rage_step_1…10` (dragemodwalking.mp3) | Pixabay — "Robot heavy mechanical footsteps" | Pixabay Content License | https://pixabay.com/sound-effects/film-special-effects-robot-heavy-mechanical-footsteps-194039/ |
+| `lift_door_start`, `lift_door_loop` | Pixabay — "Large metal lift door opening" | Pixabay Content License | https://pixabay.com/sound-effects/film-special-effects-large-metal-lift-door-openingwav-14459/ |
 
 Kullanılan Unity paketleri (2D Animation, PSD Importer, Input System, URP vb.) Unity'nin resmî paketleridir.
 
