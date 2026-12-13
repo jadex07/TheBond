@@ -9,38 +9,33 @@ public class Interactable : MonoBehaviour
     public RobotController user;     // bunu kullanabilen robot
     public float reach = 0.4f;       // robotun gövdesi ile objenin kenarı arası
     public bool once = true;
+    public bool needGround;          // zıplarken havada kullanılamaz (ör. kutuya çıkıp yetişilen panel)
     public Color usedColor = new Color(0.3f, 0.9f, 0.4f);
     public UnityEvent onUse = new UnityEvent();       // Inspector'dan bağlanır (ör. Door.Open)
 
-    TextMesh prompt; BallForm ball; bool used;
+    Bubble prompt; BallForm ball; bool used;
 
     void Start()
     {
         ball = user.GetComponent<BallForm>();
-        var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        prompt = new GameObject("E Prompt").AddComponent<TextMesh>();
-        prompt.font = font;
-        prompt.GetComponent<MeshRenderer>().sharedMaterial = font.material;
-        prompt.GetComponent<MeshRenderer>().sortingOrder = 100;
-        prompt.text = "E";
-        prompt.fontSize = 48;
-        prompt.characterSize = 0.09f;
-        prompt.color = new Color(1f, 0.85f, 0.2f);
-        prompt.anchor = TextAnchor.LowerCenter;
+        prompt = Bubble.Make(user, Bubble.Set.e);   // işi yapacak robotun üstünde E balonu
+        prompt.gameObject.SetActive(false);
     }
 
     void Update()
     {
         var b = GetComponent<SpriteRenderer>().bounds;
         var near = b; near.Expand(reach * 2);   // robotun gövdesi objenin kenarına reach kadar yakın mı
-        bool can = !used && user.enabled && !(ball && ball.IsBall)
-                   && near.Intersects(user.GetComponent<Collider2D>().bounds);
+        bool can = !used && user.enabled && !(ball && ball.IsBall && Vent.Inside != ball)   // ventte top halinde de kullanılır
+                   && near.Intersects(user.GetComponent<Collider2D>().bounds)
+                   && (!needGround || user.Grounded());
         prompt.gameObject.SetActive(can);
-        prompt.transform.position = new Vector3(b.center.x, b.max.y + 0.1f, 0);
         if (!can || !Keyboard.current.eKey.wasPressedThisFrame) return;
         if (once) Finish();
         onUse.Invoke();
     }
+
+    void OnDisable() { if (prompt) prompt.gameObject.SetActive(false); }   // kırılan kapı vb.
 
     // Bir daha kullanılamaz yapar (mini oyun çözülünce de çağrılır).
     public void Finish()

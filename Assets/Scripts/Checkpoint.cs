@@ -5,10 +5,11 @@ using UnityEngine.InputSystem;
 // killZone açıksa (çukurun dibi) robot girince ikisi de son noktaya döner.
 // R her zaman son noktaya döndürür; kırılgan zeminler onarılır.
 [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
-public class Checkpoint : MonoBehaviour
+public partial class Checkpoint : MonoBehaviour
 {
     public Transform bigSpawn, smallSpawn;   // boşsa kendi konumu (küçük 1 birim sağında)
     public bool killZone;
+    public bool start;   // bölüm başı: R ilk buraya döndürür
 
     static Checkpoint current; static float hint;
 
@@ -22,7 +23,7 @@ public class Checkpoint : MonoBehaviour
 
     static int frame;
 
-    void Start() { if (!current && !killZone) current = this; }   // ilk nokta başlangıç olur
+    void Start() { if (!killZone && (!current || start)) current = this; }   // işaretli (yoksa ilk) nokta başlangıç olur
 
     void Update()
     {
@@ -33,13 +34,17 @@ public class Checkpoint : MonoBehaviour
         if (k != null && k.rKey.wasPressedThisFrame) ResetAll();
     }
 
-    static void ResetAll()
+    public void MakeCurrent() => current = this;
+
+    public static void ResetAll()
     {
         if (!current) return;
+        Sfx.Play("retry", 0.6f);
         if (Vent.Inside) { Vent.Inside.gameObject.layer = LayerMask.NameToLayer("Default"); Vent.Inside = null; }
         foreach (var rc in FindObjectsByType<RobotController>())
         {
             var ride = rc.GetComponent<ShoulderRide>();
+            if (ride && Kidnap.Active) continue;   // kafesteki kız yerinde kalır
             if (ride) ride.Dismount();
             var t = ride ? current.smallSpawn : current.bigSpawn;
             var p = t ? t.position : current.transform.position + (ride ? Vector3.right : Vector3.zero);

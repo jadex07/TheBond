@@ -118,7 +118,7 @@ public class CableGame : Minigame
         if (!open) return;
         if (solvedAt >= 0) { if (Time.time - solvedAt > 1f) Win(); return; }
         left -= Time.deltaTime;
-        if (left <= 0) { Build(); timeoutAt = Time.time; }
+        if (left <= 0) { Build(); timeoutAt = Time.time; Sfx.Play("hack_error", 0.6f); }
     }
 
     void OnGUI()
@@ -136,7 +136,8 @@ public class CableGame : Minigame
                 if (GUI.Button(rect, GUIContent.none, GUIStyle.none) && solvedAt < 0)
                 {
                     m[r, c] = Rot(m[r, c]);
-                    if (Flow()) solvedAt = Time.time;
+                    Sfx.Play("pipe_rotate", 0.6f);
+                    if (Flow()) { solvedAt = Time.time; Sfx.Play("circuit_complete", 0.7f); Sfx.Play("sparks", 0.5f); }
                 }
                 bool full = power.Contains(new Vector2Int(r, c)), straight = m[r, c] == 5 || m[r, c] == 10;
                 int k = 0;   // çizimler: düz boru sol-sağ (10), köşe üst-sol (9); kaç kez 90° döneceğini bul

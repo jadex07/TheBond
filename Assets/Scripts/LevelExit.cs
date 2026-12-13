@@ -22,7 +22,8 @@ public class LevelExit : MonoBehaviour
         fade += Time.deltaTime / fadeTime;
         if (fade < 1) return;
         int next = SceneManager.GetActiveScene().buildIndex + 1;
-        SceneManager.LoadScene(next < SceneManager.sceneCountInBuildSettings ? next : 0);
+        if (next < SceneManager.sceneCountInBuildSettings) SceneManager.LoadScene(next);
+        else if (UnityEngine.InputSystem.Keyboard.current.anyKey.wasPressedThisFrame && fade > 2) SceneManager.LoadScene(0);   // son bölüm: jenerik, tuşla başa
     }
 
     void OnGUI()
@@ -30,5 +31,9 @@ public class LevelExit : MonoBehaviour
         if (fade <= 0) return;
         GUI.color = new Color(0, 0, 0, Mathf.Clamp01(fade));
         GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
+        if (fade < 1 || SceneManager.GetActiveScene().buildIndex + 1 < SceneManager.sceneCountInBuildSettings) return;
+        GUI.color = new Color(1, 1, 1, Mathf.Clamp01(fade - 1));
+        var s = new GUIStyle(GUI.skin.label) { fontSize = Mathf.RoundToInt(Screen.height * 0.06f), alignment = TextAnchor.MiddleCenter, richText = true };
+        GUI.Label(new Rect(0, 0, Screen.width, Screen.height), "THE BOND\n<size=" + Mathf.RoundToInt(Screen.height * 0.03f) + ">Oynadığınız için teşekkürler</size>", s);
     }
 }

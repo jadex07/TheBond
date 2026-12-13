@@ -112,11 +112,12 @@ public class HackGame : Minigame
     void Pick(Vector2Int c)
     {
         int at = path.IndexOf(c);
-        if (at >= 0) { path.RemoveRange(at, path.Count - at); msg = "Geri alındı"; return; }   // cezasız geri alma
+        if (at >= 0) { path.RemoveRange(at, path.Count - at); msg = "Geri alındı"; Sfx.Play("ui_click"); return; }   // cezasız geri alma
         if (Locked(c)) return;
         if (InLine(c) && grid[c.x, c.y] == code[path.Count])
         {
             path.Add(c);
+            Sfx.Play(path.Count == code.Length ? "hack_success" : "hack_beep", 0.6f);
             if (path.Count == code.Length) { solvedAt = Time.time; msg = "Erişim sağlandı"; }
             else msg = "Sıradaki: mavi " + (path.Count == 1 ? "satır veya sütunda" : ColNext() ? "sütunda" : "satırda");
             return;
@@ -124,6 +125,7 @@ public class HackGame : Minigame
         left -= penalty; path.Clear();
         bad = c; badAt = Time.time;
         msg = "Yanlış! -" + penalty + " sn";
+        Sfx.Play("hack_error", 0.6f);
     }
 
     protected override void Update()
@@ -132,7 +134,7 @@ public class HackGame : Minigame
         if (!open) return;
         if (solvedAt >= 0) { if (Time.time - solvedAt > 0.85f + 0.15f * code.Length) Win(); return; }
         left -= Time.deltaTime;
-        if (left <= 0) { Build(); msg = "Süre bitti, semboller karıştı"; }
+        if (left <= 0) { Build(); msg = "Süre bitti, semboller karıştı"; Sfx.Play("hack_error", 0.6f); }
     }
 
     void OnGUI()

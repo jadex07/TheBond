@@ -3,19 +3,23 @@ using UnityEngine.InputSystem;
 
 // Tab ile robotlar arasında geçiş yapar; kamerayı aktif robota bağlar.
 // Robotlar yan yanayken birbirinin içinden geçer, biri öbürünün kafasındaysa çarpışır.
-public class RobotSwitcher : MonoBehaviour
+[Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+public partial class RobotSwitcher : MonoBehaviour
 {
     public RobotController[] robots;
     public CameraFollow cam;
 
+    public static bool Lock;   // 3. bölüm: kız kaçırılınca Tab kapanır
     int active;
 
-    void Start() => Select(0);
+    // Hücre kapalıyken oyun kızla başlar.
+    void Start() { Select(CellPod.Locked ? System.Array.FindIndex(robots, r => r.GetComponent<BallForm>()) : 0); Sfx.Loop(gameObject, "lab_ambience_loop", 0.25f); }
 
     void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.tabKey.wasPressedThisFrame)
-            Select((active + 1) % robots.Length);
+        if (!CellPod.Locked && !Lock && Time.timeSinceLevelLoad > 1) Bubble.Once("Tab", robots[active], 4, Bubble.Set.tab);   // Tab ilk açılınca bir kez
+        if (Keyboard.current != null && Keyboard.current.tabKey.wasPressedThisFrame && !CellPod.Locked && !Lock)
+        { Select((active + 1) % robots.Length); Sfx.Play("switch_robot", 0.5f); }
 #if UNITY_EDITOR
         // Test kısayolu: F1 aktif robotu diğerinin yanına ışınlar (build'e girmez).
         if (Keyboard.current != null && Keyboard.current.f1Key.wasPressedThisFrame)
@@ -41,7 +45,7 @@ public class RobotSwitcher : MonoBehaviour
         return cs[0].bounds;
     }
 
-    void Select(int i)
+    public void Select(int i)
     {
         active = i;
         for (int j = 0; j < robots.Length; j++) robots[j].enabled = j == i;

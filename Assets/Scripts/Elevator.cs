@@ -7,6 +7,7 @@ public class Elevator : MonoBehaviour
 {
     public float drop = 3f, speed = 2f;
     public bool powered;
+    public bool startDown;   // sahnedeki yeri alt kat: güç gelince binen olursa drop kadar yukarı çıkar
 
     Rigidbody2D rb; Collider2D col; Vector2 top;
 
@@ -15,7 +16,7 @@ public class Elevator : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         rb.bodyType = RigidbodyType2D.Kinematic;
         col = GetComponent<Collider2D>();
-        top = rb.position;
+        top = rb.position + (startDown ? Vector2.up * drop : Vector2.zero);
     }
 
     public void Activate() => powered = true;

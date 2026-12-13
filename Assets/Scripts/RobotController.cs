@@ -51,7 +51,7 @@ public class RobotController : MonoBehaviour
     }
 
     // İçinden geçilen (çarpışması kapalı) diğer robot zemin sayılmaz.
-    bool Grounded()
+    public bool Grounded()
     {
         var me = GetComponent<Collider2D>();
         int n = rb.Cast(Vector2.down, hits, 0.05f);

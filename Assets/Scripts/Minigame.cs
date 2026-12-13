@@ -17,6 +17,7 @@ public abstract class Minigame : MonoBehaviour
         it = GetComponent<Interactable>();
         sw = FindAnyObjectByType<RobotSwitcher>();
         open = true;
+        Sfx.Play("ui_click");
         it.user.busy = true;
         sw.enabled = false;
         Build();

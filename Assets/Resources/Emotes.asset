@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef4fb63ab1991f94bb83e3d00af2fe40, type: 3}
+  m_Name: Emotes
+  m_EditorClassIdentifier: Assembly-CSharp::Emotes
+  bubble: {fileID: -296701463287882407, guid: cbcfc7e2fa9ea0f4c97042eb888b08ed, type: 3}
+  lines: {fileID: -3320159070519840249, guid: cbcfc7e2fa9ea0f4c97042eb888b08ed, type: 3}
+  e: {fileID: -357309389133415549, guid: cbcfc7e2fa9ea0f4c97042eb888b08ed, type: 3}
+  w: {fileID: 645867628970867175, guid: cbcfc7e2fa9ea0f4c97042eb888b08ed, type: 3}
+  s: {fileID: -3898926853131997033, guid: cbcfc7e2fa9ea0f4c97042eb888b08ed, type: 3}
+  tab: {fileID: -8954233531744261408, guid: cbcfc7e2fa9ea0f4c97042eb888b08ed, type: 3}
+  up: {fileID: -8012879316910729441, guid: cbcfc7e2fa9ea0f4c97042eb888b08ed, type: 3}
+  down: {fileID: -1712733251613230479, guid: cbcfc7e2fa9ea0f4c97042eb888b08ed, type: 3}
+  ride: {fileID: -1952478538599548882, guid: cbcfc7e2fa9ea0f4c97042eb888b08ed, type: 3}
+  unlit: {fileID: 2100000, guid: 5f4704c989b7bb241a6049352ecbb6c3, type: 2}

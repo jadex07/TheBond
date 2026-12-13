@@ -29,6 +29,8 @@ public class ShoulderRide : MonoBehaviour
         var k = Keyboard.current;
         if (!Riding)
         {
+            if (ctrl.enabled && Mathf.Abs(rb.position.x - carrier.position.x) < 1f && Mathf.Abs(rb.position.y - carrier.position.y) < 0.5f)
+                Bubble.Once("W", this, 4, Bubble.Set.ride, Bubble.Set.w);   // ilk yan yana gelişte bir kez
             // Yukarıdan inip kafasına değdiyse oturur (top halindeyken değil).
             if (cooldown <= 0 && !ctrl.rolling && rb.linearVelocityY <= 0.1f && rb.IsTouching(carrier.GetComponent<Collider2D>())
                 && rb.position.y > seat.position.y - 0.3f)
@@ -68,6 +70,7 @@ public class ShoulderRide : MonoBehaviour
     void Set(bool on)
     {
         Riding = ctrl.busy = on;
+        if (on) Sfx.Play("metal_clank", 0.4f, 1.3f);
         if (anim) anim.sitting = on;        // bacaklar öne: oturma pozu
         rb.simulated = !on;                 // oturuyorken çarpışmaz, düşmez
         group.sortingOrder = on ? 0 : 100;  // otururken büyük robotun arkasında: bacakları kafasının ardında kalır

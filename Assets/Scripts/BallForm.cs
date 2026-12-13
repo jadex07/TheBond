@@ -44,6 +44,7 @@ public class BallForm : MonoBehaviour
         if (ball)
         {
             // Top çizimi: kafası merkezinden döner, yarıçap çizimin yüksekliğinden (yandan taşan saçlar sayılmaz).
+            ball.gameObject.SetActive(true);   // editörde kapalı durur; kapalıyken boyutu sıfır okunur
             var bh = ball.Find("Ball Head").GetComponent<SpriteRenderer>();
             ballSpin = new GameObject("Ball Spin").transform;
             ballSpin.SetParent(ball, false);
@@ -138,6 +139,7 @@ public class BallForm : MonoBehaviour
     void Set(bool on)
     {
         IsBall = ctrl.rolling = on;
+        Sfx.Play("ball_transform", 0.6f, on ? 1 : 0.8f);
         body.enabled = !on;
         round.enabled = on;
         if (on && anim) anim.enabled = false;

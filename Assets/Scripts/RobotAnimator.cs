@@ -24,6 +24,9 @@ public class RobotAnimator : MonoBehaviour
     [HideInInspector] public bool straining;   // LiftDoor açar/kapar
     [System.NonSerialized] public Vector3? gripF, gripB;   // zorlanırken ellerin tutacağı noktalar (dünya)
 
+    public float Phase => phase;           // adım fazı (Footsteps)
+    public bool Air { get; private set; }  // ayağın altı boş
+
     Rigidbody2D rb;
     readonly RaycastHit2D[] hits = new RaycastHit2D[4];
     Transform upper, head, armF, armB, antF, antB, footF, footB, legF, legB;
@@ -89,6 +92,7 @@ public class RobotAnimator : MonoBehaviour
         bool moving = Mathf.Abs(rb.linearVelocityX) > 0.1f;
         // Ayağın altında bir şey yoksa havada (hıza bakmak zıplamanın tepesinde yanılıyordu).
         bool air = !sitting && rb.Cast(Vector2.down, hits, 0.05f) == 0;   // otururken fizik kapalı, havada sayılmaz
+        Air = air;
 
         if (moving && !air) phase += dt * stepSpeed;
         float s = wheels ? 0 : Mathf.Sin(phase);   // tekerlekte adım salınımı yok

@@ -36,11 +36,14 @@ public class FragileFloor : MonoBehaviour
     {
         if (crackedNow) return;
         crackedNow = true;
+        Sfx.Play("floor_crack", 0.8f);
         if (cracked) sr.sprite = cracked; else sr.color = Color.Lerp(color, new Color(1f, 0.55f, 0.2f), 0.6f);
     }
 
     void Break()
     {
+        if (!col.enabled) return;   // zaten çöktü
+        Sfx.Play("floor_collapse", 0.9f);
         col.enabled = false;
         if (broken) sr.sprite = broken; else sr.enabled = false;
         Checkpoint.Hint();

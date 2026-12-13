@@ -10,6 +10,7 @@ public class LiftDoor : MonoBehaviour
     public float frontHandIn = 0.6f;         // pençenin kapı kenarından içeri (kapının altına) uzanması
     public float backHandLow = 0.45f;        // arka elin kapı alt kenarından ne kadar aşağıda tuttuğu
 
+    AudioSource loop;
     bool held; float y0; Collider2D col; RobotAnimator anim;
 
     void Start() { y0 = transform.position.y; col = GetComponent<Collider2D>(); anim = lifter.GetComponent<RobotAnimator>(); }
@@ -18,6 +19,10 @@ public class LiftDoor : MonoBehaviour
     {
         held = !held; lifter.busy = held;
         if (anim) anim.straining = held;
+        // Kaldırırken: önce giriş sesi, sonra tutulduğu sürece döngü; bırakınca kapanma sesi.
+        if (!loop) { loop = Sfx.Loop(gameObject, "lift_door_loop", 0.6f); loop.Stop(); }
+        if (held) { Sfx.Play("lift_door_start", 0.7f); loop.PlayDelayed(0.4f); }
+        else { loop.Stop(); Sfx.Play("door_close", 0.7f); }
         if (!held) return;
         // Kapıya dönüp yanaşır.
         float side = Mathf.Sign(lifter.transform.position.x - transform.position.x);

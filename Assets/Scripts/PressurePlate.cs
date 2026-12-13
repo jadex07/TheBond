@@ -6,6 +6,7 @@ using UnityEngine.Events;
 public class PressurePlate : MonoBehaviour
 {
     public float minMass = 5f;
+    public float sink = 0.1f;   // basılınca ne kadar iner (birim): yer seviyesine kadar, zemine gömülmesin
     public UnityEvent onPress = new UnityEvent(), onRelease = new UnityEvent();
 
     bool down; Vector3 up; SpriteRenderer sr; Color color;
@@ -21,8 +22,9 @@ public class PressurePlate : MonoBehaviour
         bool now = mass >= minMass;
         if (now == down) return;
         down = now;
-        transform.position = up + Vector3.down * (down ? b.size.y * 0.5f : 0);
+        transform.position = up + Vector3.down * (down ? sink : 0);
         sr.color = down ? new Color(0.3f, 0.9f, 0.4f) : color;
+        Sfx.Play("pressure_plate", 0.6f, down ? 1 : 1.2f);
         (down ? onPress : onRelease).Invoke();
     }
 }
