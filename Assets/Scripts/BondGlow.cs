@@ -45,8 +45,9 @@ public class BondGlow : MonoBehaviour
         l.transform.SetParent(parent, false);
         l.transform.position = at;
         l.color = c;
-        l.pointLightOuterRadius = 0.8f;
-        l.pointLightInnerRadius = 0.05f;
+        float k = Mathf.Abs(parent.lossyScale.y);   // robot büyütülünce ışık da büyür
+        l.pointLightOuterRadius = 0.8f * k;
+        l.pointLightInnerRadius = 0.05f * k;
         l.intensity = 0;
         return l;
     }

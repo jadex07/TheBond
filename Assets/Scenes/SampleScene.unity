@@ -1056,7 +1056,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92942b17a20408e4185eecaa47a2aa76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Vent
-  reach: 0.5
+  reach: 0.75
 --- !u!212 &211353577
 SpriteRenderer:
   serializedVersion: 3
@@ -1194,8 +1194,8 @@ MonoBehaviour:
     serializedVersion: 0
     m_Bits: 1
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.02
@@ -2008,8 +2008,8 @@ MonoBehaviour:
     serializedVersion: 0
     m_Bits: 1
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.02
@@ -2326,7 +2326,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
   target: {fileID: 0}
   smooth: 5
-  offset: {x: 0, y: 1.5}
+  offset: {x: 0, y: 2.25}
 --- !u!1 &538478477
 GameObject:
   m_ObjectHideFlags: 0
@@ -2372,7 +2372,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92942b17a20408e4185eecaa47a2aa76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Vent
-  reach: 0.5
+  reach: 0.75
 --- !u!212 &538478480
 SpriteRenderer:
   serializedVersion: 3
@@ -2584,12 +2584,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6d35d1c461c5264193b38759cba5161, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RobotController
-  speed: 6
-  jumpSpeed: 8
-  rollSpeed: 7
-  rollAccel: 20
-  rollBrake: 3
-  glide: 20
+  speed: 9
+  jumpSpeed: 9.797959
+  rollSpeed: 10.5
+  rollAccel: 30
+  rollBrake: 4.5
+  glide: 30
   rolling: 0
   busy: 0
 --- !u!70 &573627746
@@ -2712,7 +2712,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShoulderRide
   carrier: {fileID: 939991323}
   seat: {fileID: 1535892903}
-  sitOffset: {x: 0, y: -0.65}
+  sitOffset: {x: 0, y: -0.97499996}
 --- !u!1 &617288080
 GameObject:
   m_ObjectHideFlags: 0
@@ -2761,7 +2761,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   user: {fileID: 939991321}
-  reach: 1.2
+  reach: 1.8000001
   once: 0
   usedColor: {r: 0.3, g: 0.9, b: 0.4, a: 1}
   onUse:
@@ -2792,11 +2792,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LiftDoor
   lifter: {fileID: 939991321}
-  lift: 0.7
+  lift: 1.05
   speed: 2
-  standOff: 1
-  frontHandIn: 0.6
-  backHandLow: 0.45
+  standOff: 1.5
+  frontHandIn: 0.90000004
+  backHandLow: 0.67499995
 --- !u!61 &617288084
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3193,7 +3193,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   user: {fileID: 939991321}
-  reach: 0.4
+  reach: 0.6
   once: 0
   usedColor: {r: 0.3, g: 0.9, b: 0.4, a: 1}
   onUse:
@@ -3456,6 +3456,14 @@ PrefabInstance:
       value: BigRobot
       objectReference: {fileID: 0}
     - target: {fileID: -7552582706839291426, guid: 12c2f50d1cebe9c41a2cc72f38aac74d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: 12c2f50d1cebe9c41a2cc72f38aac74d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: 12c2f50d1cebe9c41a2cc72f38aac74d, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2
       objectReference: {fileID: 0}
@@ -3541,11 +3549,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6d35d1c461c5264193b38759cba5161, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RobotController
-  speed: 4
-  jumpSpeed: 6.3
-  rollSpeed: 7
-  rollAccel: 10
-  rollBrake: 3
+  speed: 6
+  jumpSpeed: 7.7158933
+  rollSpeed: 10.5
+  rollAccel: 15
+  rollBrake: 4.5
   glide: 0
   rolling: 0
   busy: 0
@@ -3680,8 +3688,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BondGlow
   partner: {fileID: 1670789330519794817}
-  near: 1.5
-  far: 12
+  near: 2.25
+  far: 18
   fadeTime: 0.4
   antennaLight: 1.5
   bowLight: 1
@@ -4012,7 +4020,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   user: {fileID: 573627745}
-  reach: 0.4
+  reach: 0.6
   once: 0
   usedColor: {r: 0.3, g: 0.9, b: 0.4, a: 1}
   onUse:
@@ -4164,7 +4172,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92942b17a20408e4185eecaa47a2aa76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Vent
-  reach: 0.5
+  reach: 0.75
 --- !u!212 &1196856648
 SpriteRenderer:
   serializedVersion: 3
@@ -4303,7 +4311,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92942b17a20408e4185eecaa47a2aa76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Vent
-  reach: 0.5
+  reach: 0.75
 --- !u!212 &1304741056
 SpriteRenderer:
   serializedVersion: 3
@@ -6413,7 +6421,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8061792762423743105}

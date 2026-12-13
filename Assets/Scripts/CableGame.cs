@@ -8,7 +8,7 @@ public class CableGame : Minigame
     public int size = 4;
     public float time = 20f;   // biterse yeni devre üretilir
 
-    const float Cell = 72, Gap = 4, Pipe = 16;
+    const float Cell = 72, Gap = 4;
     static readonly Vector2Int[] Dir = { new(-1, 0), new(0, 1), new(1, 0), new(0, -1) };   // K, D, G, B (bit 1,2,4,8)
 
     int[,] m;                 // her hücrenin açık kenarları (bit maskesi)
@@ -18,6 +18,38 @@ public class CableGame : Minigame
     GUIStyle textStyle;
 
     static int Rot(int k) => ((k << 1) | (k >> 3)) & 15;   // saat yönünde 90°
+
+    readonly Dictionary<string, Texture2D> tex = new Dictionary<string, Texture2D>();
+    Texture2D Tex(string n) => tex.TryGetValue(n, out var t) && t ? t : tex[n] = Resources.Load<Texture2D>("Pipes/" + n);
+
+    const float Stem = Cell * 0.39f;   // çizimdeki boru gövdesinin kalınlığı
+    Texture2D glow;
+
+    // Düz borunun orta kısmı: giriş/çıkış ağzı.
+    void Stub(Rect r, bool full)
+    {
+        GUI.DrawTextureWithTexCoords(r, Tex(full ? "straight_full" : "straight_empty"), new Rect(0.25f, 0.29f, 0.5f, 0.42f));
+        if (full) Shine(r);
+    }
+
+    // Enerjili parçanın üstünde nabız gibi atan sarı parıltı.
+    void Shine(Rect r)
+    {
+        if (!glow)
+        {
+            glow = new Texture2D(64, 64);
+            for (int y = 0; y < 64; y++)
+                for (int x = 0; x < 64; x++)
+                {
+                    float a = Mathf.Clamp01(1 - Vector2.Distance(new Vector2(x, y), new Vector2(31.5f, 31.5f)) / 32);
+                    glow.SetPixel(x, y, new Color(1, 1, 1, a * a));
+                }
+            glow.Apply();
+        }
+        GUI.color = new Color(1f, 0.85f, 0.2f, 0.35f + 0.15f * Mathf.Sin(Time.unscaledTime * 5));
+        GUI.DrawTexture(new Rect(r.x - 10, r.y - 10, r.width + 20, r.height + 20), glow);
+        GUI.color = Color.white;
+    }
 
     protected override void Build()
     {
@@ -95,7 +127,6 @@ public class CableGame : Minigame
         textStyle ??= new GUIStyle(GUI.skin.label) { fontSize = 18, alignment = TextAnchor.MiddleCenter };
         float g = size * Cell + (size - 1) * Gap, pad = 40;
         var p = Panel(g + pad * 2, g + pad * 2 + 50);
-        var on = new Color(1f, 0.6f, 0.15f); var off = new Color(0.45f, 0.5f, 0.55f);
 
         for (int r = 0; r < size; r++)
             for (int c = 0; c < size; c++)
@@ -107,18 +138,19 @@ public class CableGame : Minigame
                     m[r, c] = Rot(m[r, c]);
                     if (Flow()) solvedAt = Time.time;
                 }
-                var col = power.Contains(new Vector2Int(r, c)) ? on : off;
-                float h = Cell / 2, t = Pipe / 2;
-                Box(new Rect(rect.center.x - t, rect.center.y - t, Pipe, Pipe), col);
-                if ((m[r, c] & 1) != 0) Box(new Rect(rect.center.x - t, rect.y, Pipe, h), col);
-                if ((m[r, c] & 2) != 0) Box(new Rect(rect.center.x, rect.center.y - t, h, Pipe), col);
-                if ((m[r, c] & 4) != 0) Box(new Rect(rect.center.x - t, rect.center.y, Pipe, h), col);
-                if ((m[r, c] & 8) != 0) Box(new Rect(rect.x, rect.center.y - t, h, Pipe), col);
+                bool full = power.Contains(new Vector2Int(r, c)), straight = m[r, c] == 5 || m[r, c] == 10;
+                int k = 0;   // çizimler: düz boru sol-sağ (10), köşe üst-sol (9); kaç kez 90° döneceğini bul
+                for (int b = straight ? 10 : 9; b != m[r, c] && k < 4; k++) b = Rot(b);
+                var old = GUI.matrix;
+                GUIUtility.RotateAroundPivot(90 * k, rect.center);
+                GUI.DrawTexture(rect, Tex((straight ? "straight_" : "corner_") + (full ? "full" : "empty")));
+                GUI.matrix = old;
+                if (full) Shine(rect);
             }
 
         float y0 = p.y + pad + inRow * (Cell + Gap) + Cell / 2, y1 = p.y + pad + outRow * (Cell + Gap) + Cell / 2;
-        Box(new Rect(p.x + 10, y0 - Pipe / 2, pad - 10, Pipe), on);                                   // giriş
-        Box(new Rect(p.xMax - pad, y1 - Pipe / 2, pad - 10, Pipe), solvedAt >= 0 ? on : off);        // çıkış
+        Stub(new Rect(p.x + 4, y0 - Stem / 2, pad - 4, Stem), true);                 // giriş
+        Stub(new Rect(p.xMax - pad, y1 - Stem / 2, pad - 4, Stem), solvedAt >= 0);   // çıkış
         var bar = new Rect(p.x + pad, p.y + pad + g + 12, g, 10);                                    // süre çubuğu
         Box(bar, new Color(0.25f, 0.28f, 0.32f));
         Box(new Rect(bar.x, bar.y, g * Mathf.Clamp01(left / time), bar.height),

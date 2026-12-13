@@ -23,4 +23,8 @@ Yalnızca CC0, CC-BY veya benzeri serbest lisanslar kullanılır (NC/ND yok).
 
 ## Ekip Tarafından Üretilenler
 
-Karakter tasarımları ve çizimler ekip tarafından yapılmıştır.
+Tüm çizimler (karakterler, arka planlar, nesneler, mini oyun görselleri) ekip tarafından elle yapılmıştır.
+
+## Yapay Zeka Kullanımı
+
+Kodlama ve animasyon kısmında yapay zekadan (Claude) yardım alınmıştır.

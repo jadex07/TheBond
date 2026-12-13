@@ -63,6 +63,8 @@ public class ShoulderRide : MonoBehaviour
         transform.localScale = s;
     }
 
+    public void Dismount() { if (Riding) Set(false); }   // kontrol noktasına dönerken
+
     void Set(bool on)
     {
         Riding = ctrl.busy = on;
