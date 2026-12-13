@@ -12,6 +12,7 @@ Kingdom Jam 2026 · Tema: "The Bond" · Oyun: The Spark Between Us · Motor: Uni
 | Animasyon | Claude Code, Gemini (Antigravity) | Orta. Robot animasyonları kodla (prosedürel) yapıldı; pençe yumruğu animasyonu Gemini ile yazıldı. Çizimler ekibe ait. |
 | Ses efektleri | Claude Code | Yüksek. Ses efektlerinin çoğu, Claude'un yazdığı ses sentezi scriptleriyle üretildi (bkz. bölüm 3). |
 | Görseller | — | Yok. Tüm karakter, arka plan ve nesne çizimleri ekip tarafından elle yapıldı. Claude yalnızca bu çizimleri kırptı, döşenebilir hâle getirdi ve oyuna aktardı. |
+| Trailer / oynanış videosu | Yapay zekâ destekli video aracı | Orta. Görüntüler oyunun kendi oynanışından kaydedildi; kurgu yapay zekâ ile yapıldı. Görüntü üretimi yok. |
 | Basit kod üretimi görseller | Claude Code | Çok az: kablo paneli çerçevesi (vidalı metal çerçeve, içindeki boru parçaları ekip çizimi), lazer ışını için 16×16 beyaz kare, kapı içi siyah dolgu. |
 
 AI, oyunun sanat dilinde ve eğlence konseptinde baskın değildir: fikir, mekanikler, bölüm tasarımı ve tüm çizimler ekibe aittir.
